@@ -2,8 +2,6 @@
 
 ## 🚀 Status
 
-<!-- <a href='https://github-hoyoverse-cards.vercel.app'><img src='https://github-hoyoverse-cards.vercel.app/api/card/gi/?uid=819312869&lang=ja&bottom=center' alt='Github HoYoverse Card'></a> -->
-
 ![](https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=suzuuuuu09&theme=nord_dark&animation=load&duration=1.5&exclude=swift)
 
 ### Products
