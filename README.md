@@ -1,8 +1,9 @@
-## <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="28" /> Hi there!
+## <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="28" /> Hi, there!
 
-## 🚀 Status
-
-![](https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=suzuuuuu09&theme=nord_dark&animation=load&duration=1.5&exclude=swift)
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+<img src="assets/activity-light.svg" alt="直近1年の GitHub の活動を円にしたグラフ（今年が緑、去年がグレー）と、言語ごとの公開リポジトリ数" width="100%">
+</picture>
 
 ### Products
 
