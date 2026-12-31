@@ -20,6 +20,17 @@ LEAP_YEAR = 2000
 CENTER_X, CENTER_Y = 172, 160
 INNER_RADIUS, LONGEST_SPOKE = 78, 54
 
+OPENING_ANIMATION = """<style>
+@media (prefers-reduced-motion: no-preference) {
+.sweep { animation: sweep 1.4s ease-in-out backwards }
+.today { animation: appear .4s ease-out 1.2s backwards }
+.bar { animation: grow .9s ease-out .3s backwards; transform-box: fill-box }
+}
+@keyframes sweep { from { stroke-dashoffset: 1 } }
+@keyframes appear { from { opacity: 0 } }
+@keyframes grow { from { transform: scaleX(0) } }
+</style>"""
+
 THEMES = {
     "light": {
         "text": "#1f2328",
@@ -87,14 +98,14 @@ def draw_ring(contributions: dict, theme: dict) -> str:
         color = theme["levels"][day["level"]] if when.year == today.year else theme["last_year"]
         length = 3 + math.sqrt(day["count"] / busiest) * LONGEST_SPOKE
         spokes.append(draw_spoke(angle_of(when.month, when.day), INNER_RADIUS + length, color))
-    spokes.append(draw_spoke(today_angle, 140, theme["text"]))
 
     months = "".join(draw_label(angle_of(month, 15), 62, str(month)) for month in range(1, 13))
 
-    return f"""<g stroke-width="2" stroke-linecap="round">{"".join(spokes)}</g>
+    return f"""<mask id="year"><circle class="sweep" cx="{CENTER_X}" cy="{CENTER_Y}" r="106" fill="none" stroke="#fff" stroke-width="72" pathLength="1" stroke-dasharray="1" transform="rotate(-90.5 {CENTER_X} {CENTER_Y})"/></mask>
+<g mask="url(#year)" stroke-width="2" stroke-linecap="round">{"".join(spokes)}</g>
 <g text-anchor="middle">
 <text x="{CENTER_X}" y="{CENTER_Y + 8}" font-size="24" font-weight="600">{contributions["total"]:,}</text>
-<g font-size="13" font-weight="600">{draw_label(today_angle, 151, "今日")}</g>
+<g class="today" stroke-width="2" stroke-linecap="round" font-size="13" font-weight="600">{draw_spoke(today_angle, 140, theme["text"])}{draw_label(today_angle, 151, "今日")}</g>
 <g font-size="13" fill="{theme["muted"]}">{months}</g>
 </g>"""
 
@@ -106,7 +117,7 @@ def draw_languages(languages: list[tuple[str, int, str | None]], theme: dict) ->
         length = count / languages[0][1] * 220
         rows.append(
             f'<text x="380" y="{y + 11}">{html.escape(name)}</text>'
-            f'<rect x="530" y="{y}" width="{length:.1f}" height="12" rx="2" fill="{color or theme["muted"]}"/>'
+            f'<rect class="bar" x="530" y="{y}" width="{length:.1f}" height="12" rx="2" fill="{color or theme["muted"]}"/>'
             f'<text x="{538 + length:.1f}" y="{y + 12}" fill="{theme["muted"]}">{count}</text>'
         )
 
@@ -115,6 +126,7 @@ def draw_languages(languages: list[tuple[str, int, str | None]], theme: dict) ->
 
 def draw(contributions: dict, languages: list[tuple[str, int, str | None]], theme: dict) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" font-family="-apple-system,'Segoe UI','Noto Sans JP',sans-serif" font-size="17" fill="{theme["text"]}">
+{OPENING_ANIMATION}
 {draw_ring(contributions, theme)}
 {draw_languages(languages, theme)}
 </svg>
