@@ -1,0 +1,9 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "dependencyDashboard": { "enabled": false },
+  "timezone": "Asia/Tokyo",
+  "commitMessagePrefix": "📦 deps(actions): ",
+  "minimumReleaseAge": "7 days",
+  "automerge": true
+}
