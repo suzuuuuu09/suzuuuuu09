@@ -24,7 +24,7 @@ class DrawActivityTest(unittest.TestCase):
                 ET.fromstring(svg)
                 this_year = min(end.timetuple().tm_yday, 365)
                 self.assertEqual(svg.count(f'stroke="{THEME["levels"][1]}"'), this_year)
-                self.assertEqual(svg.count(f'stroke="{THEME["last_year"]}"'), 365 - this_year)
+                self.assertEqual(svg.count(f'stroke="{THEME["last_year"][1]}"'), 365 - this_year)
 
     def test_no_activity_and_no_languages_still_draws(self):
         contributions = contributions_until(date(2026, 8, 15))

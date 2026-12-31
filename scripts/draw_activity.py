@@ -36,13 +36,13 @@ THEMES = {
     "light": {
         "text": "#1f2328",
         "muted": "#59636e",
-        "last_year": "#d1d9e0",
+        "last_year": ["#dfe3e8", "#c4ccd4", "#a8b1bb", "#8c959f", "#6e7781"],
         "levels": ["#dfe3e8", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
     },
     "dark": {
         "text": "#f0f6fc",
         "muted": "#9198a1",
-        "last_year": "#3d444d",
+        "last_year": ["#2a313c", "#464e59", "#606a76", "#7d8793", "#a3acb7"],
         "levels": ["#2a313c", "#1b7f3b", "#2ea043", "#4cc663", "#8ef0a0"],
     },
 }
@@ -86,7 +86,7 @@ def draw_spoke(angle: float, end: float, color: str) -> str:
 
 def draw_label(angle: float, radius: float, text: str) -> str:
     x, y = point(angle, radius)
-    return f'<text x="{x:.1f}" y="{y + 5:.1f}">{text}</text>'
+    return f'<text x="{x:.1f}" y="{y + 6:.1f}">{text}</text>'
 
 
 def draw_ring(contributions: dict, theme: dict) -> str:
@@ -98,18 +98,18 @@ def draw_ring(contributions: dict, theme: dict) -> str:
     spokes = []
     for day in days:
         when = date.fromisoformat(day["date"])
-        color = theme["levels"][day["level"]] if when.year == today.year else theme["last_year"]
+        palette = theme["levels"] if when.year == today.year else theme["last_year"]
         length = 3 + math.sqrt(day["count"] / busiest) * LONGEST_SPOKE
-        spokes.append(draw_spoke(angle_of(when.month, when.day), INNER_RADIUS + length, color))
+        spokes.append(draw_spoke(angle_of(when.month, when.day), INNER_RADIUS + length, palette[day["level"]]))
 
     months = "".join(draw_label(angle_of(month, 15), 62, str(month)) for month in range(1, 13))
 
     return f"""<mask id="year"><circle class="sweep" cx="{CENTER_X}" cy="{CENTER_Y}" r="106" fill="none" stroke="#fff" stroke-width="72" pathLength="1" stroke-dasharray="1" transform="rotate(-90.5 {CENTER_X} {CENTER_Y})"/></mask>
 <g mask="url(#year)" stroke-width="2" stroke-linecap="round">{"".join(spokes)}</g>
 <g text-anchor="middle">
-<text x="{CENTER_X}" y="{CENTER_Y + 8}" font-size="24" font-weight="600">{contributions["total"]:,}</text>
-<g class="today" stroke-width="2" stroke-linecap="round" font-size="13" font-weight="600">{draw_spoke(today_angle, 140, theme["text"])}{draw_label(today_angle, 151, "今日")}</g>
-<g font-size="13" fill="{theme["muted"]}">{months}</g>
+<text x="{CENTER_X}" y="{CENTER_Y + 9}" font-size="26" font-weight="600">{contributions["total"]:,}</text>
+<g class="today" stroke-width="2" stroke-linecap="round" font-size="17" font-weight="600">{draw_spoke(today_angle, 140, theme["text"])}{draw_label(today_angle, 151, "今日")}</g>
+<g font-size="17" fill="{theme["muted"]}">{months}</g>
 </g>"""
 
 
@@ -117,18 +117,18 @@ def draw_languages(languages: list[tuple[str, int, str | None]], theme: dict) ->
     rows = []
     for index, (name, count, color) in enumerate(languages):
         y = 59 + index * 38
-        length = count / languages[0][1] * 220
+        length = count / languages[0][1] * 195
         rows.append(
-            f'<text x="380" y="{y + 11}">{html.escape(name)}</text>'
-            f'<rect class="bar" x="530" y="{y}" width="{length:.1f}" height="12" rx="2" fill="{color or theme["muted"]}"/>'
-            f'<text x="{538 + length:.1f}" y="{y + 12}" fill="{theme["muted"]}">{count}</text>'
+            f'<text x="380" y="{y + 13}">{html.escape(name)}</text>'
+            f'<rect class="bar" x="555" y="{y}" width="{length:.1f}" height="12" rx="2" fill="{color or theme["muted"]}"/>'
+            f'<text x="{563 + length:.1f}" y="{y + 13}" fill="{theme["muted"]}">{count}</text>'
         )
 
     return "\n".join(rows)
 
 
 def draw(contributions: dict, languages: list[tuple[str, int, str | None]], theme: dict) -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" font-family="-apple-system,'Segoe UI','Noto Sans JP',sans-serif" font-size="17" fill="{theme["text"]}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -6 800 328" role="img" font-family="-apple-system,'Segoe UI','Noto Sans JP',sans-serif" font-size="20" fill="{theme["text"]}">
 {OPENING_ANIMATION}
 {draw_ring(contributions, theme)}
 {draw_languages(languages, theme)}
