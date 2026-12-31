@@ -15,6 +15,7 @@ from update_readme import HTTP_TIMEOUT, USER_AGENT
 
 API_URL = "https://api.suzuuuuu09.com/github"
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
+PROFILE_REPOSITORY = "suzuuuuu09"
 LANGUAGE_LIMIT = 6
 LEAP_YEAR = 2000
 CENTER_X, CENTER_Y = 172, 160
@@ -58,12 +59,14 @@ def count_languages(repositories: list[dict]) -> list[tuple[str, int, str | None
     colors = {}
     for repository in repositories:
         language = repository["primaryLanguage"]
-        if language is None or repository["name"].endswith("-slidev"):
+        name = repository["name"]
+        if language is None or name == PROFILE_REPOSITORY or name.endswith("-slidev"):
             continue
         counts[language["name"]] += 1
         colors[language["name"]] = language["color"]
 
-    return [(name, count, colors[name]) for name, count in counts.most_common(LANGUAGE_LIMIT)]
+    ranking = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+    return [(name, count, colors[name]) for name, count in ranking[:LANGUAGE_LIMIT]]
 
 
 def angle_of(month: int, day: int) -> float:

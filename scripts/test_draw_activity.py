@@ -33,11 +33,18 @@ class DrawActivityTest(unittest.TestCase):
 
         ET.fromstring(draw(contributions, [], THEME))
 
-    def test_slidev_themes_and_unknown_languages_are_not_counted(self):
+    def test_languages_with_equal_counts_keep_their_order(self):
+        nix = {"name": "nix-repo", "primaryLanguage": {"name": "Nix", "color": "#7e7eff"}}
+        shell = {"name": "shell-repo", "primaryLanguage": {"name": "Shell", "color": "#89e051"}}
+
+        self.assertEqual(count_languages([shell, nix]), count_languages([nix, shell]))
+
+    def test_profile_slidev_themes_and_unknown_languages_are_not_counted(self):
         css = {"name": "CSS", "color": "#663399"}
         rust = {"name": "Rust", "color": "#dea584"}
         repositories = [
             {"name": "riso-slidev", "primaryLanguage": css},
+            {"name": "suzuuuuu09", "primaryLanguage": {"name": "Python", "color": "#3572A5"}},
             {"name": "empty", "primaryLanguage": None},
             {"name": "prepo", "primaryLanguage": rust},
         ]
