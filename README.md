@@ -7,10 +7,11 @@
 
 ### Products
 
-- [**YOMi**](https://suzuuuuu09.com/product/yomi) — 読書管理アプリ（技育CAMP 2026 vol.1 最優秀賞） · `Next.js / Hono`
-- [**しゃどうぶろっかー**](https://suzuuuuu09.com/product/shadow-blocker) — 2D アクション × 身体妨害の対戦ゲーム（TGS 2025） · `Unity / OpenCV`
-- [**ARM STRIKE**](https://suzuuuuu09.com/product/arm-strike) — Kinect で身体を動かして遊ぶゲーム（TGS 2026） · `Unity / Kinect`
-- [**まつすぽっ！**](https://suzuuuuu09.com/product/matsusupo) — 地域の祭りをマップピンで共有する Web アプリ · `Nuxt / Leaflet`
+- **Sasayaki** — Interactive ASMR chat app with spatial audio (Excellence Award & DMM.com Award, JOGI HACK 2026) · `React / Web Audio API`
+- [**YOMi**](https://suzuuuuu09.com/product/yomi) — Reading tracker app (Grand Prize, Geek CAMP 2026 vol.1) · `Next.js / Hono`
+- [**Shadow Blocker** (しゃどうぶろっかー)](https://suzuuuuu09.com/product/shadow-blocker) — Competitive 2D action game with physical interference (TGS 2025) · `Unity / OpenCV`
+- [**ARM STRIKE**](https://suzuuuuu09.com/product/arm-strike) — Motion-controlled action game using Kinect (TGS 2026) · `Unity / Kinect`
+- [**Matsusupo!** (まつすぽっ！)](https://suzuuuuu09.com/product/matsusupo) — Web app for sharing local festivals with map pins · `Nuxt / Leaflet`
 
 ### Latest Blog Posts
 
