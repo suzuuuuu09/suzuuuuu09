@@ -16,9 +16,9 @@
 ### Latest Blog Posts
 
 <!-- BLOG-POST-LIST:START -->
+- `2027-01-01` [開発環境現状確認（2027年）](https://suzuuuuu09.com/blog/dev-env-status-2027/)
 - `2026-12-19` [2026年を振り返ろう](https://suzuuuuu09.com/blog/2026-summary/)
 - `2026-11-23` [dotfilesとNixでPC環境を管理したら、QoLが爆上がりした話](https://suzuuuuu09.com/blog/dotfiles-nix-environment/)
 - `2026-11-11` [JOGI HACK 2026で優秀賞とDMM.com賞をいただきました](https://suzuuuuu09.com/blog/jogi-hack-2026/)
 - `2026-09-27` [東京ゲームショウ2026に自作ゲームを出展しました](https://suzuuuuu09.com/blog/exhibit-tgs-2026/)
-- `2026-09-20` [CA Game Gym 参加記](https://suzuuuuu09.com/blog/ca-game-gym-internship-2026/)
 <!-- BLOG-POST-LIST:END -->
