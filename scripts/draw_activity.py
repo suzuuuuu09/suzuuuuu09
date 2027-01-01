@@ -108,7 +108,7 @@ def draw_ring(contributions: dict, theme: dict) -> str:
 <g mask="url(#year)" stroke-width="2" stroke-linecap="round">{"".join(spokes)}</g>
 <g text-anchor="middle">
 <text x="{CENTER_X}" y="{CENTER_Y + 9}" font-size="26" font-weight="600">{contributions["total"]:,}</text>
-<g class="today" stroke-width="2" stroke-linecap="round" font-size="17" font-weight="600">{draw_spoke(today_angle, 140, theme["text"])}{draw_label(today_angle, 151, "今日")}</g>
+<g class="today" stroke-width="2" stroke-linecap="round" font-size="17" font-weight="600">{draw_spoke(today_angle, 140, theme["text"])}{draw_label(today_angle, 151, "Today")}</g>
 <g font-size="17" fill="{theme["muted"]}">{months}</g>
 </g>"""
 
